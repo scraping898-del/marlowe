@@ -21,7 +21,7 @@ for line, msg in errors:
 for line, msg in warnings:
   print(f"::warning file=data/stock.csv,line={line}::{msg}")
 with open("report.md", "w") as f:
-  f.write(f"Stock audit: {len(errors) errors, {len(warnings)} warnings\n\n")
+  f.write(f"Stock audit: {len(errors)} errors, {len(warnings)} warnings\n\n")
   for line, msg in errors + warnings:
     f.write(f"- line {line}: {msg}\n")
 sys.exit(1 if errors else 0)
