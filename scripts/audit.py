@@ -16,12 +16,12 @@ with open("data/stock.csv", newline="") as f:
 
 if strict: 
   errors, warnings = errors + warnings, []
-for line, msg in errrors:
+for line, msg in errors:
   print(f"::error file=data/stock.csv,line={line}::{msg}")
 for line, msg in warnings:
   print(f"::warning file=data/stock.csv,line={line}::{msg}")
 with open("report.md", "w") as f:
-  f.write(f"Stock audit: {len(errors) errors, {len(warnings)} warnings")
+  f.write(f"Stock audit: {len(errors) errors, {len(warnings)} warnings\n\n")
   for line, msg in errors + warnings:
     f.write(f"- line {line}: {msg}\n")
 sys.exit(1 if errors else 0)
