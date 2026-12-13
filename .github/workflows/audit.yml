@@ -1,0 +1,17 @@
+name: audit
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/audit.py
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report
+          path: report.md
